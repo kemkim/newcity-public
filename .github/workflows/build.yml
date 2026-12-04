@@ -27,10 +27,10 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake g++ make libopenal-dev
+          sudo apt-get install -y cmake g++ make libopenal-dev libgl1-mesa-dev
 
       - name: Configure
-        run: cmake -S . -B build -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+        run: cmake -S . -B build "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 
       - name: Build
         run: cmake --build build --config Release --parallel
