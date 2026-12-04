@@ -27,7 +27,13 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake g++ make libopenal-dev libgl1-mesa-dev
+          sudo apt-get install -y \
+            cmake \
+            g++ \
+            make \
+            libopenal-dev \
+            libgl1-mesa-dev \
+            libxrandr-dev
 
       - name: Configure
         run: cmake -S . -B build "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
